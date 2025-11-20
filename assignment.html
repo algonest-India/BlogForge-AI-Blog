@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>BlogForge AI – Udemy Capstone Assignment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+          sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        padding: 2rem;
+        background: #f8fafc;
+        color: #0f172a;
+      }
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 2rem 2.5rem;
+        border-radius: 1rem;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      }
+      h1,
+      h2,
+      h3 {
+        color: #111827;
+      }
+      h1 {
+        font-size: 2.4rem;
+        margin-bottom: 0.5rem;
+      }
+      h2 {
+        margin-top: 2rem;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 0.25rem;
+      }
+      code {
+        background: #0f172a;
+        color: #e5e7eb;
+        padding: 0.15rem 0.35rem;
+        border-radius: 0.3rem;
+        font-size: 0.9em;
+      }
+      pre {
+        background: #0f172a;
+        color: #e5e7eb;
+        padding: 1rem 1.2rem;
+        border-radius: 0.75rem;
+        overflow-x: auto;
+      }
+      pre code {
+        background: transparent;
+        padding: 0;
+      }
+      ul {
+        padding-left: 1.3rem;
+      }
+      .tagline {
+        color: #6b7280;
+        margin-bottom: 1.5rem;
+      }
+      .pill {
+        display: inline-block;
+        background: #eef2ff;
+        color: #4f46e5;
+        padding: 0.15rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 0.75rem;
+      }
+      .section-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: #6b7280;
+        letter-spacing: 0.08em;
+        margin-bottom: 0.35rem;
+      }
+      .callout {
+        border-left: 3px solid #4f46e5;
+        background: #f5f3ff;
+        padding: 0.9rem 1rem;
+        border-radius: 0.5rem;
+        font-size: 0.95rem;
+        margin-bottom: 1.25rem;
+      }
+      .rubric-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 0.75rem;
+        font-size: 0.95rem;
+      }
+      .rubric-table th,
+      .rubric-table td {
+        border: 1px solid #e5e7eb;
+        padding: 0.6rem 0.75rem;
+        text-align: left;
+        vertical-align: top;
+      }
+      .rubric-table th {
+        background: #f9fafb;
+      }
+      @media (max-width: 640px) {
+        body {
+          padding: 1rem;
+        }
+        main {
+          padding: 1.5rem 1.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="pill">Capstone Project</div>
+      <h1>BlogForge AI – Udemy Capstone Assignment</h1>
+      <p class="tagline">
+        Build a production-ready AI-powered blog generator with Node.js, Express,
+        OpenAI, EJS, and JSON storage.
+      </p>
+
+      <h2>1. Project Description</h2>
+      <p>
+        In this capstone project you will build <strong>BlogForge AI</strong>, a
+        full-stack Node.js application that uses the OpenAI API to generate
+        complete blog posts (and optional hero images), stores them in JSON
+        files, and lets authenticated users edit and publish them through a
+        modern web interface.
+      </p>
+      <p>
+        You will apply everything you learned in the course:
+        <strong>Express routing and middleware</strong>,
+        <strong>session-based authentication</strong>,
+        <strong>OpenAI integration</strong>,
+        <strong>EJS + Bootstrap views</strong>, and
+        <strong>deployment to the cloud</strong>.
+      </p>
+
+      <h2>2. Learning Objectives</h2>
+      <ul>
+        <li>
+          Design a small but realistic
+          <strong>full-stack architecture</strong> with modular routes and
+          utilities.
+        </li>
+        <li>
+          Implement <strong>session-based authentication</strong> with hashed
+          passwords using <code>bcryptjs</code>.
+        </li>
+        <li>
+          Integrate the <strong>OpenAI API</strong> to generate blog content and
+          optional images.
+        </li>
+        <li>
+          Persist data in <strong>JSON files</strong> using
+          <code>lowdb</code> (no traditional database).
+        </li>
+        <li>
+          Build reusable layouts with <strong>EJS + Bootstrap 5</strong> and a
+          <strong>Quill.js</strong> rich text editor.
+        </li>
+        <li>
+          Deploy a Node.js app to <strong>Render</strong> or
+          <strong>Railway</strong> and configure environment variables.
+        </li>
+      </ul>
+
+      <h2>3. Functional Requirements</h2>
+
+      <h3>3.1 Authentication</h3>
+      <ul>
+        <li>
+          Users can <strong>register</strong> with a username and password
+          (stored as a <code>bcrypt</code> hash).
+        </li>
+        <li>
+          Users can <strong>log in</strong> and <strong>log out</strong> using
+          sessions (<code>express-session</code>).
+        </li>
+        <li>
+          Protected routes (e.g. <code>/dashboard</code>,
+          <code>/generate</code>, <code>/blog/edit/:id</code>) are only
+          accessible when logged in.
+        </li>
+      </ul>
+
+      <h3>3.2 Blog Management</h3>
+      <ul>
+        <li>
+          <strong>Home (<code>/</code>)</strong>: show the 6 latest
+          <em>published</em> blogs (title, excerpt, image, link to full view).
+        </li>
+        <li>
+          <strong>Dashboard (<code>/dashboard</code>)</strong>: list the
+          authenticated user’s blogs (title, status badge, created date, view
+          and edit buttons).
+        </li>
+        <li>
+          <strong>Generate (<code>/generate</code>)</strong>:
+          <ul>
+            <li>
+              Form fields: topic, tone (professional/casual/funny), length
+              (500/1000/2000 words), keywords, and checkbox “Generate AI
+              image”.
+            </li>
+            <li>
+              On submit: call OpenAI to generate a Markdown blog post and,
+              optionally, a DALL·E 3 image URL.
+            </li>
+            <li>
+              Save the result as a <strong>draft</strong> in
+              <code>blogs.json</code>, linked to the current user.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Edit Blog (<code>/blog/edit/:id</code>)</strong>:
+          <ul>
+            <li>Use a Quill.js editor to edit the blog content.</li>
+            <li>
+              Provide buttons for <strong>Save Draft</strong>,
+              <strong>Publish</strong>, and <strong>Delete</strong>.
+            </li>
+            <li>
+              If the title changes, automatically update the
+              <strong>slug</strong>.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>View Blog (<code>/blog/:slug</code>)</strong>:
+          <ul>
+            <li>Public page for all published blogs.</li>
+            <li>
+              Render Markdown with <code>marked</code> and syntax highlighting
+              using <code>highlight.js</code>.
+            </li>
+            <li>
+              Display title, image (if any), tags, and a simple table of
+              contents for headings.
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>3.3 Public API</h3>
+      <p>
+        Implement a JSON API endpoint:
+      </p>
+      <pre><code>POST /api/generate
+Body: { "topic": string, "tone": string, "length": number, "withImage"?: boolean }
+Response: { "title": string, "content": string, "imageUrl": string | null }</code></pre>
+
+      <h3>3.4 Storage (JSON + lowdb)</h3>
+      <ul>
+        <li>
+          <code>storage/users.json</code> – array of:
+          <pre><code>{
+  "id": string,
+  "username": string,
+  "passwordHash": string,
+  "blogs": string[]
+}</code></pre>
+        </li>
+        <li>
+          <code>storage/blogs.json</code> – array of:
+          <pre><code>{
+  "id": string,
+  "title": string,
+  "slug": string,
+  "content": string,      // Markdown
+  "imageUrl": string|null,
+  "authorId": string,
+  "status": "draft" | "published",
+  "tags": string[],
+  "createdAt": string     // ISO date
+}</code></pre>
+        </li>
+      </ul>
+
+      <h2>4. Tech Stack Requirements</h2>
+      <ul>
+        <li>Node.js 18+ with ESM (<code>"type": "module"</code>).</li>
+        <li>
+          <strong>Backend packages</strong>:
+          <code>express</code>, <code>ejs</code>, <code>dotenv</code>,
+          <code>express-session</code>, <code>connect-flash</code>,
+          <code>bcryptjs</code>, <code>lowdb</code>, <code>uuid</code>,
+          <code>slugify</code>, <code>openai</code>, <code>marked</code>,
+          <code>highlight.js</code>.
+        </li>
+        <li>
+          <strong>Frontend</strong>:
+          <code>Bootstrap 5</code> and <code>Quill.js</code> via CDN, plus your
+          own CSS in <code>public/css/style.css</code>.
+        </li>
+        <li>
+          <strong>Development</strong>:
+          <code>nodemon</code> (for <code>npm run dev</code>).
+        </li>
+      </ul>
+
+      <h2>5. Recommended Milestones</h2>
+
+      <h3>Milestone 1 – Setup & Skeleton</h3>
+      <ul>
+        <li>Initialize the Node project and configure ES modules.</li>
+        <li>
+          Create the folder structure: <code>src/</code>, <code>views/</code>,
+          <code>public/</code>, <code>storage/</code>.
+        </li>
+        <li>
+          Implement <code>server.js</code> with Express, EJS, static files, and
+          a simple home page.
+        </li>
+      </ul>
+
+      <h3>Milestone 2 – Auth & Storage</h3>
+      <ul>
+        <li>Implement a reusable <code>JsonDB</code> wrapper using lowdb.</li>
+        <li>
+          Build register/login/logout with hashed passwords and sessions.
+        </li>
+        <li>Protect dashboard and generation routes with middleware.</li>
+      </ul>
+
+      <h3>Milestone 3 – AI Integration</h3>
+      <ul>
+        <li>
+          Implement <code>generateBlog()</code> and <code>generateImage()</code>
+          using the OpenAI SDK.
+        </li>
+        <li>
+          Build the <code>/generate</code> page and route to create AI-powered
+          drafts.
+        </li>
+        <li>
+          Implement the <code>/api/generate</code> endpoint for JSON clients.
+        </li>
+      </ul>
+
+      <h3>Milestone 4 – Editing, Viewing & UX</h3>
+      <ul>
+        <li>
+          Implement <code>/blog/edit/:id</code> with Quill and
+          draft/publish/delete controls.
+        </li>
+        <li>
+          Implement <code>/blog/:slug</code> with Markdown rendering and TOC.
+        </li>
+        <li>
+          Polish the UI with Bootstrap and your own custom CSS.
+        </li>
+      </ul>
+
+      <h3>Milestone 5 – Deployment & Presentation</h3>
+      <ul>
+        <li>
+          Deploy to Render or Railway using
+          <code>npm start</code> and <code>PORT</code> from
+          <code>process.env</code>.
+        </li>
+        <li>Test the full flow in production.</li>
+        <li>
+          Prepare a short project README and a brief walkthrough (video or
+          written).
+        </li>
+      </ul>
+
+      <h2>6. What to Submit</h2>
+      <ul>
+        <li>
+          <strong>GitHub repository link</strong> with all source code and a
+          clear <code>README.md</code>.
+        </li>
+        <li>
+          <strong>Live demo URL</strong> (Render/Railway) where instructors can
+          register, generate, edit, and view posts.
+        </li>
+        <li>
+          <strong>Short reflection</strong> (3–5 paragraphs or a short video)
+          describing:
+          <ul>
+            <li>Your architecture and tech choices.</li>
+            <li>Challenges you faced and how you solved them.</li>
+            <li>What you would add next if you had more time.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2>7. Grading Rubric (Suggested)</h2>
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Weight</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Functionality</td>
+            <td>40%</td>
+            <td>
+              Required routes and features implemented; AI generation and blog
+              lifecycle (draft → publish → view) work end-to-end.
+            </td>
+          </tr>
+          <tr>
+            <td>Code Quality & Architecture</td>
+            <td>25%</td>
+            <td>
+              Clean, modular structure (routes, middleware, utils); consistent
+              naming and reasonable comments.
+            </td>
+          </tr>
+          <tr>
+            <td>UI / UX</td>
+            <td>20%</td>
+            <td>
+              Responsive layout, intuitive navigation, clear validation and
+              feedback messages.
+            </td>
+          </tr>
+          <tr>
+            <td>Deployment & Documentation</td>
+            <td>15%</td>
+            <td>
+              Live app deployed and stable; README and reflection explain how
+              the project works and how to run it.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout" style="margin-top:1.5rem;">
+        <strong>Tip:</strong> Treat this capstone as a real portfolio project.
+        Focus not only on making it work, but on writing code and documentation
+        you would be proud to show to an interviewer.
+      </div>
+    </main>
+  </body>
+  </html>
+
+

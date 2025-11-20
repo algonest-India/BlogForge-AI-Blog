@@ -1,0 +1,44 @@
+{
+  "name": "blogforge-ai",
+  "version": "1.0.0",
+  "description": "BlogForge AI – AI-powered blog generator built with Express, EJS, OpenAI, and lowdb.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "keywords": [
+    "express",
+    "openai",
+    "blog",
+    "generator"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-flash": "^0.1.1",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "highlight.js": "^11.9.0",
+    "lowdb": "^7.0.1",
+    "marked": "^11.1.1",
+    "openai": "^4.77.0",
+    "slugify": "^1.6.6",
+    "uuid": "^11.0.3"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "markdown-it": "^14.1.0",
+    "markdown-it-highlightjs": "^4.2.0",
+    "nodemon": "^3.1.7",
+    "puppeteer": "^24.30.0"
+  }
+}

@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+<section class="row">
+  <div class="col-lg-8">
+    <form method="POST" action="/blog/edit/<%= blog.id %>" class="card shadow-sm p-4">
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input type="text" name="title" class="form-control" value="<%= blog.title %>" required />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Content</label>
+        <textarea name="content" id="content" class="d-none"><%= blog.content %></textarea>
+        <div
+          class="quill-editor"
+          data-quill-editor
+          data-quill-target="#content"
+        ></div>
+      </div>
+      <div class="mb-4">
+        <label class="form-label">Tags</label>
+        <input
+          type="text"
+          name="tags"
+          class="form-control"
+          value="<%= blog.tags ? blog.tags.join(', ') : '' %>"
+          placeholder="ai, automation, writing"
+        />
+      </div>
+      <div class="d-flex gap-3">
+        <button class="btn btn-secondary" type="submit" name="action" value="draft">
+          Save Draft
+        </button>
+        <button class="btn btn-success" type="submit" name="action" value="publish">
+          Publish
+        </button>
+        <button class="btn btn-outline-danger ms-auto" type="submit" name="action" value="delete">
+          Delete
+        </button>
+      </div>
+    </form>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm p-3">
+      <h5>Quick tips</h5>
+      <ul class="small text-muted">
+        <li>Quill editor converts to Markdown automatically.</li>
+        <li>Publishing makes the post visible at /blog/<%= blog.slug %>.</li>
+        <li>Use tags to improve discoverability.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<%- include('../partials/footer') %>
+

@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+<article class="blog-article">
+  <header class="mb-4 text-center">
+    <p class="text-muted mb-2">
+      <%= author ? `By ${author.username}` : 'By AI' %> ·
+      <%= new Date(blog.createdAt).toLocaleDateString() %>
+    </p>
+    <h1 class="display-5 fw-bold"><%= blog.title %></h1>
+    <% if (blog.tags && blog.tags.length) { %>
+    <div class="d-flex gap-2 justify-content-center mb-3">
+      <% blog.tags.forEach(function(tag) { %>
+      <span class="badge text-bg-light">#<%= tag %></span>
+      <% }) %>
+    </div>
+    <% } %>
+    <% if (blog.imageUrl) { %>
+    <img
+      src="<%= blog.imageUrl %>"
+      alt="<%= blog.title %>"
+      class="img-fluid rounded-4 shadow-sm my-4"
+    />
+    <% } %>
+    <% if (isOwner) { %>
+    <a href="/blog/edit/<%= blog.id %>" class="btn btn-outline-primary btn-sm">
+      Edit draft
+    </a>
+    <% } %>
+  </header>
+
+  <div class="row">
+    <div class="col-lg-3 mb-4">
+      <% if (toc.length) { %>
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <p class="text-muted text-uppercase small mb-3">On this page</p>
+          <ul class="list-unstyled toc-list">
+            <% toc.forEach(function(item) { %>
+            <li class="toc-item level-<%= item.level %>">
+              <a href="#<%= item.id %>"><%= item.text %></a>
+            </li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+      <% } %>
+    </div>
+    <div class="col-lg-9">
+      <div class="markdown-body">
+        <%- html %>
+      </div>
+    </div>
+  </div>
+</article>
+<%- include('../partials/footer') %>
+
